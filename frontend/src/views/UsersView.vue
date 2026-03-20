@@ -8,7 +8,7 @@
     <q-card class="q-mb-lg" bordered>
       <q-card-section>
         <div class="text-subtitle1">Crear usuario</div>
-        <div class="text-caption text-grey-7">Crea una nueva cuenta (rol: admin por ahora)</div>
+        <div class="text-caption text-grey-7">Crea una nueva cuenta (rol: editor)</div>
       </q-card-section>
       <q-separator />
       <q-card-section>
@@ -67,7 +67,7 @@ async function onCreate() {
   }
   loading.value = true;
   try {
-    const res = await adminCreateUser(email.value, password.value, auth.token);
+    const res = await adminCreateUser(email.value, password.value, auth.token, 'editor');
     if (res?.user?.id) {
       success.value = `Usuario creado: ${res.user.email}`;
       reset();

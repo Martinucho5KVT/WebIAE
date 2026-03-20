@@ -4,6 +4,9 @@
       <q-card-section>
         <div class="text-h5">{{ post?.title }}</div>
         <div class="text-body2 q-mt-sm">{{ post?.content }}</div>
+        <div class="q-mt-sm text-caption text-grey-7">
+          Por: {{ (post as any)?.userId?.email || 'Desconocido' }}
+        </div>
         <div class="q-mt-md" v-if="post?.filePath || post?.image || post?.video">
           <template v-if="post?.filePath">
             <q-img v-if="isImagePath(post!.filePath!)" :src="mediaUrl(post!.filePath!)" class="rounded-borders thumb-300" fit="cover" />
@@ -15,6 +18,12 @@
           </template>
         </div>
       </q-card-section>
+      <q-separator />
+      <q-card-actions>
+        <q-btn flat round icon="share" color="primary" @click="shareWhatsApp">
+          <q-tooltip>Compartir en WhatsApp</q-tooltip>
+        </q-btn>
+      </q-card-actions>
     </q-card>
   </q-page>
 </template>
@@ -46,6 +55,14 @@ onMounted(async () => {
     },
   });
 });
+
+function shareWhatsApp() {
+  if (!post.value) return;
+  const id = post.value._id || post.value.id;
+  const url = `${window.location.origin}/#/posts/${id}`;
+  const text = encodeURIComponent(`Mira este post en IAE Blog: ${post.value.title}\n${url}`);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+}
 </script>
 
 <script lang="ts">

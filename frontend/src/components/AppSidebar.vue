@@ -4,11 +4,19 @@
     show-if-above
     side="left"
     bordered
+    :mini="miniState && $q.screen.gt.sm"
+    @mouseenter="miniState = false"
+    @mouseleave="miniState = true"
+    mini-to-overlay
+    :width="240"
     class="app-sidebar"
   >
-    <div class="q-pa-md app-sidebar__header">
+    <div class="q-pa-md app-sidebar__header" v-if="!miniState || !$q.screen.gt.sm">
       <div class="text-h6">IAE Blog</div>
       <div class="text-caption text-grey-7">Explora las secciones</div>
+    </div>
+    <div class="q-pa-sm flex flex-center" v-else>
+      <q-avatar size="32px" color="primary" text-color="white" icon="menu_book" />
     </div>
 
     <q-separator spaced />
@@ -24,6 +32,7 @@
       >
         <q-item-section avatar><q-icon name="home" /></q-item-section>
         <q-item-section>Home</q-item-section>
+        <q-tooltip v-if="miniState && $q.screen.gt.sm" anchor="center right" self="center left">Home</q-tooltip>
       </q-item>
 
       <q-item
@@ -35,6 +44,7 @@
       >
         <q-item-section avatar><q-icon name="info" /></q-item-section>
         <q-item-section>Info</q-item-section>
+        <q-tooltip v-if="miniState && $q.screen.gt.sm" anchor="center right" self="center left">Info</q-tooltip>
       </q-item>
 
       <!-- Login oculto al público: no se muestra enlace -->
@@ -42,11 +52,13 @@
       <q-item v-if="isAuth" clickable v-ripple to="/dashboard" active-class="app-sidebar__item--active" @click="closeOnMobile">
         <q-item-section avatar><q-icon name="dashboard" /></q-item-section>
         <q-item-section>Dashboard</q-item-section>
+        <q-tooltip v-if="miniState && $q.screen.gt.sm" anchor="center right" self="center left">Dashboard</q-tooltip>
       </q-item>
 
       <q-item v-if="isAuth" clickable v-ripple to="/users" active-class="app-sidebar__item--active" @click="closeOnMobile">
         <q-item-section avatar><q-icon name="group_add" /></q-item-section>
         <q-item-section>Usuarios</q-item-section>
+        <q-tooltip v-if="miniState && $q.screen.gt.sm" anchor="center right" self="center left">Usuarios</q-tooltip>
       </q-item>
     </q-list>
 
@@ -56,6 +68,7 @@
       <q-item clickable v-ripple @click="onLogout">
         <q-item-section avatar><q-icon name="logout" /></q-item-section>
         <q-item-section>Cerrar sesión</q-item-section>
+        <q-tooltip v-if="miniState && $q.screen.gt.sm" anchor="center right" self="center left">Cerrar sesión</q-tooltip>
       </q-item>
     </q-list>
   </q-drawer>
@@ -80,6 +93,7 @@ const router = useRouter();
 const $q = useQuasar();
 
 const isAuth = computed(() => Boolean(auth.token));
+const miniState = ref(true);
 
 function closeOnMobile() {
   if (!$q.screen.gt.sm) {

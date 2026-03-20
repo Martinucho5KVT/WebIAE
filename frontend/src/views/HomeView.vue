@@ -63,6 +63,7 @@
               <div class="col-auto text-caption text-grey-7">Fecha: {{ formatDate(p.createdAt) }}</div>
               <div class="col-auto text-caption text-grey-7">Vistas: {{ p.views ?? 0 }}</div>
               <div class="col-auto text-caption text-grey-7">Likes: {{ p.likes ?? 0 }}</div>
+              <div class="col-auto text-caption text-grey-7">Por: {{ p.userId?.email || 'Desconocido' }}</div>
             </div>
           </q-card-section>
 
@@ -72,6 +73,9 @@
             <div class="row items-center q-gutter-sm">
               <q-btn class="like-btn" dense round icon="thumb_up" :flat="!hasLiked(p)" :color="hasLiked(p) ? 'primary' : undefined" :disable="hasLiked(p)" :aria-label="hasLiked(p) ? 'Ya diste like' : 'Dar like'" @click.stop="onLike(p)" />
               <div class="text-caption">{{ p.likes ?? 0 }}</div>
+              <q-btn flat round dense icon="share" color="grey-7" @click.stop="shareWhatsApp(p)">
+                <q-tooltip>Compartir en WhatsApp</q-tooltip>
+              </q-btn>
             </div>
           </q-card-actions>
         </q-card>
@@ -179,6 +183,14 @@ async function onLike(p: Post) {
     } else if (err instanceof Error) { message = err.message; }
     $q.notify({ type: "negative", message });
   }
+}
+
+function shareWhatsApp(p: Post) {
+  const id = String(p._id || p.id || "");
+  if (!id) return;
+  const url = `${window.location.origin}/#/posts/${id}`;
+  const text = encodeURIComponent(`Mira este post en IAE Blog: ${p.title}\n${url}`);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
 }
 
 function onMediaError(src?: string) { $q.notify({ type: "negative", message: `No se pudo cargar media: ${src || ""}` }); }

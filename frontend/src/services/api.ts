@@ -50,10 +50,11 @@ export async function register(email: string, password: string): Promise<Registe
 export async function adminCreateUser(
   email: string,
   password: string,
-  token: string
+  token: string,
+  role: string = 'editor'
 ): Promise<{ user?: { id: string; email: string; role: string }; message?: string }> {
   const headers = token ? { Authorization: `Bearer ${token}` } : {};
-  const { data } = await api.post('/auth/register', { email, password }, { headers });
+  const { data } = await api.post('/auth/register', { email, password, role }, { headers });
   return data as { user?: { id: string; email: string; role: string }; message?: string };
 }
 
