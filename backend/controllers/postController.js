@@ -90,7 +90,7 @@ export async function getPosts(_req, res) {
         { expiresAt: { $exists: false } },
         { expiresAt: { $gt: new Date() } },
       ],
-    }).select('-likedIps').sort({ urgent: -1, createdAt: -1 });
+    }).select('-likedIps').populate('userId', 'email').sort({ urgent: -1, createdAt: -1 });
     return res.json(posts);
   } catch (err) {
     console.error('getPosts error:', err);
@@ -107,7 +107,7 @@ export async function getPostById(req, res) {
       const { likedIps, ...rest } = post;
       return res.json(rest);
     }
-    const post = await Post.findById(id).select('-likedIps');
+    const post = await Post.findById(id).select('-likedIps').populate('userId', 'email');
     if (!post) return res.status(404).json({ message: 'Publicación no encontrada' });
     return res.json(post);
   } catch (err) {
@@ -119,7 +119,7 @@ export async function getPostById(req, res) {
 export async function createPost(req, res) {
   try {
     const currentUser = req.user;
-    if (!currentUser || currentUser.role !== 'admin') {
+    if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'editor')) {
       return res.status(403).json({ message: 'No autorizado' });
     }
 
@@ -194,7 +194,7 @@ export async function createPost(req, res) {
 export async function updatePost(req, res) {
   try {
     const currentUser = req.user;
-    if (!currentUser || currentUser.role !== 'admin') {
+    if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'editor')) {
       return res.status(403).json({ message: 'No autorizado' });
     }
 
@@ -246,7 +246,7 @@ export async function updatePost(req, res) {
 export async function deletePost(req, res) {
   try {
     const currentUser = req.user;
-    if (!currentUser || currentUser.role !== 'admin') {
+    if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'editor')) {
       return res.status(403).json({ message: 'No autorizado' });
     }
 

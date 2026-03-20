@@ -74,9 +74,15 @@ router.get('/status', async (_req, res) => {
 // POST /api/auth/register (solo para admin autenticado)
 router.post('/register', authenticateJWT, requireAdmin, async (req, res) => {
   try {
-    const { email, password } = req.body ?? {};
+    const { email, password, role } = req.body ?? {};
     if (!email || !password) {
       return res.status(400).json({ message: 'Email y password son requeridos' });
+    }
+
+    // El administrador no puede crear otros administradores vía /register
+    const newRole = (role === 'admin') ? 'admin' : 'editor';
+    if (newRole === 'admin') {
+      return res.status(403).json({ message: 'No puedes crear otro administrador' });
     }
 
     const secret = process.env.JWT_SECRET;
@@ -92,12 +98,12 @@ router.post('/register', authenticateJWT, requireAdmin, async (req, res) => {
     if (IS_DEMO) {
       // En demo no persistimos usuarios nuevos
       const timestamp = new Date().toISOString();
-      console.log(`[${timestamp}] (DEMO) Registro simulado por admin: ${email}`);
+      console.log(`[${timestamp}] (DEMO) Registro simulado por admin: ${email} con rol ${newRole}`);
       return res.status(200).json({ message: 'Registro simulado en modo demo' });
     }
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const created = await User.create({ email, passwordHash, role: 'admin' });
+    const created = await User.create({ email, passwordHash, role: newRole });
     const timestamp = new Date().toISOString();
     console.log(`[${timestamp}] Usuario ${created._id} (${email}) creado por admin ${req.user?._id}`);
 
