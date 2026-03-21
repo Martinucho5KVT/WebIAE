@@ -1,5 +1,6 @@
 import express from 'express';
 import { authenticateJWT } from '../middlewares/authMiddleware.js';
+import { requireAdmin } from '../middlewares/adminMiddleware.js';
 import { requireAdminOrEditor } from '../middlewares/adminOrEditorMiddleware.js';
 import upload from '../middlewares/upload.js';
 import { getPosts, getPostById, createPost, updatePost, deletePost, incrementViews, incrementLikesOnce } from '../controllers/postController.js';

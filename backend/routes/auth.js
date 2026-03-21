@@ -42,12 +42,12 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ message: 'Credenciales inválidas' });
     }
 
-    // Solo cuentas con rol admin pueden iniciar sesión
-    if (String(user.role) !== 'admin') {
-      return res.status(403).json({ message: 'Solo administradores pueden iniciar sesión' });
+    // Solo cuentas con rol admin o editor pueden iniciar sesión
+    if (user.role !== 'admin' && user.role !== 'editor') {
+      return res.status(403).json({ message: 'No autorizado' });
     }
 
-    const token = jwt.sign({ id: user._id, role: 'admin' }, secret, { expiresIn: '4h' });
+    const token = jwt.sign({ id: user._id, role: user.role }, secret, { expiresIn: '4h' });
     const timestamp = new Date().toISOString();
     console.log(`[${timestamp}] Usuario ${user._id} (${email}) inició sesión`);
     return res.json({ token });

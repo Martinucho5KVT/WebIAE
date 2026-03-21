@@ -194,7 +194,7 @@ export async function createPost(req, res) {
 export async function updatePost(req, res) {
   try {
     const currentUser = req.user;
-    if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'editor')) {
+    if (!currentUser || currentUser.role !== 'admin') {
       return res.status(403).json({ message: 'No autorizado' });
     }
 
@@ -246,7 +246,7 @@ export async function updatePost(req, res) {
 export async function deletePost(req, res) {
   try {
     const currentUser = req.user;
-    if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'editor')) {
+    if (!currentUser || currentUser.role !== 'admin') {
       return res.status(403).json({ message: 'No autorizado' });
     }
 

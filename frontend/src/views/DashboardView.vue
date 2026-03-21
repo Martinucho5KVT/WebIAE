@@ -2,11 +2,11 @@
   <q-page class="q-pa-md">
     <div class="row items-center q-col-gutter-sm q-mb-md">
       <div class="col"><div class="text-h5">Dashboard</div></div>
-      <div class="col-auto"><q-btn icon="group_add" label="Crear usuario" color="primary" flat @click="goUsers" /></div>
+      <div class="col-auto" v-if="auth.user?.role === 'admin'"><q-btn icon="group_add" label="Crear usuario" color="primary" flat @click="goUsers" /></div>
     </div>
 
     <!-- Configuración -->
-    <q-card class="q-mb-lg shadow-2 rounded-borders" bordered>
+    <q-card v-if="auth.user?.role === 'admin'" class="q-mb-lg shadow-2 rounded-borders" bordered>
       <q-card-section>
         <div class="text-h6">Configuración del sitio</div>
       </q-card-section>
@@ -44,7 +44,7 @@
     </q-card>
 
     <!-- Identidad visual: Logo y Fondo -->
-    <q-card class="q-mb-lg shadow-2 rounded-borders" bordered>
+    <q-card v-if="auth.user?.role === 'admin'" class="q-mb-lg shadow-2 rounded-borders" bordered>
       <q-card-section>
         <div class="text-h6">Identidad visual</div>
         <div class="text-caption text-grey-7">Sube el logo del menú y el fondo del sitio</div>
@@ -169,7 +169,7 @@
               <q-btn class="like-btn" dense round icon="thumb_up" :flat="!hasLiked(p)" :color="hasLiked(p) ? 'primary' : undefined" :disable="hasLiked(p)" :aria-label="hasLiked(p) ? 'Ya diste like' : 'Dar like'" @click="onLike(p)" />
               <div class="text-caption">{{ p.likes ?? 0 }}</div>
             </div>
-            <div>
+            <div v-if="auth.user?.role === 'admin'">
               <q-btn flat dense icon="edit" label="Editar" @click="startEdit(p)" />
               <q-btn flat dense icon="delete" color="negative" :loading="loadingDeleteId === (p._id ?? p.id ?? null)" label="Eliminar" @click="onDelete(p)" />
             </div>

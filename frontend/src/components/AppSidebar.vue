@@ -55,7 +55,7 @@
         <q-tooltip v-if="miniState && $q.screen.gt.sm" anchor="center right" self="center left">Dashboard</q-tooltip>
       </q-item>
 
-      <q-item v-if="isAuth" clickable v-ripple to="/users" active-class="app-sidebar__item--active" @click="closeOnMobile">
+      <q-item v-if="auth.user?.role === 'admin'" clickable v-ripple to="/users" active-class="app-sidebar__item--active" @click="closeOnMobile">
         <q-item-section avatar><q-icon name="group_add" /></q-item-section>
         <q-item-section>Usuarios</q-item-section>
         <q-tooltip v-if="miniState && $q.screen.gt.sm" anchor="center right" self="center left">Usuarios</q-tooltip>

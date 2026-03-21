@@ -1,14 +1,29 @@
 <template>
   <q-page class="q-pa-md">
-    <div class="row items-center q-col-gutter-sm q-mb-md">
-      <div class="col">
-        <div class="text-h5">Publicaciones</div>
+    <div class="row items-center justify-between q-col-gutter-md q-mb-md">
+      <!-- Título: Centrado en móvil, alineado a la izquierda en escritorio -->
+      <div class="col-12 col-sm-auto text-center text-sm-left">
+        <h1 class="text-h5 q-ma-none">Publicaciones</h1>
       </div>
-      <div class="col-auto">
-        <q-select v-model="sortBy" :options="options" label="Ordenar por" dense outlined style="min-width: 180px" />
-      </div>
-      <div class="col-auto">
-        <q-btn outline dense label="Recargar" @click="loadPosts" :loading="loading" />
+
+      <!-- Controles: Centrados en móvil, alineados a la derecha en escritorio -->
+      <div class="col-12 col-sm-auto">
+        <div class="row items-center justify-center justify-sm-end q-gutter-sm">
+          <q-select 
+            v-model="sortBy" 
+            :options="options" 
+            label="Ordenar por" 
+            dense outlined 
+            style="min-width: 150px"
+          />
+          <q-btn 
+            outline 
+            dense 
+            label="Recargar" 
+            @click="loadPosts" 
+            :loading="loading" 
+          />
+        </div>
       </div>
     </div>
 
@@ -73,7 +88,7 @@
             <div class="row items-center q-gutter-sm">
               <q-btn class="like-btn" dense round icon="thumb_up" :flat="!hasLiked(p)" :color="hasLiked(p) ? 'primary' : undefined" :disable="hasLiked(p)" :aria-label="hasLiked(p) ? 'Ya diste like' : 'Dar like'" @click.stop="onLike(p)" />
               <div class="text-caption">{{ p.likes ?? 0 }}</div>
-              <q-btn flat round dense icon="share" color="grey-7" @click.stop="shareWhatsApp(p)">
+              <q-btn flat round dense icon="fa-brands fa-whatsapp" color="positive" @click.stop="shareWhatsApp(p)">
                 <q-tooltip>Compartir en WhatsApp</q-tooltip>
               </q-btn>
             </div>

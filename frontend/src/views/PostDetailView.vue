@@ -20,7 +20,7 @@
       </q-card-section>
       <q-separator />
       <q-card-actions>
-        <q-btn flat round icon="share" color="primary" @click="shareWhatsApp">
+        <q-btn flat round icon="fa-brands fa-whatsapp" color="positive" @click="shareWhatsApp">
           <q-tooltip>Compartir en WhatsApp</q-tooltip>
         </q-btn>
       </q-card-actions>
