@@ -17,6 +17,7 @@ export interface Post {
   video?: string;
   filePath?: string;
   size?: PostSize;
+  userId?: { email: string };
 }
 
 interface PostState {

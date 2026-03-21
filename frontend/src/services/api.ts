@@ -28,6 +28,7 @@ export interface PostDto {
   image?: string;
   video?: string;
   size?: PostSize;
+  userId?: { email: string };
 }
 
 export async function login(email: string, password: string): Promise<LoginResponse> {
