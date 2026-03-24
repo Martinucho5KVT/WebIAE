@@ -12,11 +12,20 @@
     class="app-sidebar"
   >
     <div class="q-pa-md app-sidebar__header" v-if="!miniState || !$q.screen.gt.sm">
-      <div class="text-h6">IAE Blog</div>
-      <div class="text-caption text-grey-7">Explora las secciones</div>
+      <div class="row items-center q-col-gutter-sm">
+        <div class="col-auto" v-if="logoSrc">
+          <img :src="logoSrc" alt="Logo" class="sidebar-logo" />
+        </div>
+        <div class="col">
+          <div class="text-h6">IAE Blog</div>
+          <div class="text-caption text-grey-7">Explora las secciones</div>
+        </div>
+      </div>
     </div>
     <div class="q-pa-sm flex flex-center" v-else>
-      <q-avatar size="32px" color="primary" text-color="white" icon="menu_book" />
+      <q-avatar size="32px" color="primary" text-color="white" :icon="logoSrc ? '' : 'menu_book'">
+        <img v-if="logoSrc" :src="logoSrc" class="sidebar-logo-mini" alt="Logo Mini" />
+      </q-avatar>
     </div>
 
     <q-separator spaced />
@@ -79,6 +88,8 @@ import { computed, ref } from 'vue';
 import { useQuasar } from 'quasar';
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/authStore';
+import { useSettingsStore } from '../stores/settingsStore';
+import { computeMediaUrl } from '../utils/media';
 
 const props = defineProps<{ modelValue: boolean }>();
 const emit = defineEmits<{ (event: 'update:modelValue', value: boolean): void }>();
@@ -91,6 +102,9 @@ const drawer = computed({
 const auth = useAuthStore();
 const router = useRouter();
 const $q = useQuasar();
+const settings = useSettingsStore();
+
+const logoSrc = computed(() => settings.logoUrl ? computeMediaUrl(settings.logoUrl) : '');
 
 const isAuth = computed(() => Boolean(auth.token));
 const miniState = ref(true);
@@ -121,6 +135,18 @@ async function onLogout() {
   display: flex;
   flex-direction: column;
   gap: 4px;
+}
+
+.sidebar-logo {
+  max-height: 40px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.sidebar-logo-mini {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
 }
 
 .app-sidebar__list {

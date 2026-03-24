@@ -1,26 +1,14 @@
 <template>
   <q-layout view="hHh Lpr lFf" class="app-layout" :style="layoutStyle">
-    <q-header elevated class="bg-primary text-white">
-      <q-toolbar>
-        <q-btn
-          flat
-          dense
-          round
-          icon="menu"
-          class="lt-md"
-          aria-label="Abrir menú"
-          @click="toggleDrawer"
-        />
-        <q-toolbar-title>
-          <div class="row items-center q-col-gutter-sm">
-            <div class="col-auto" v-if="logoSrc">
-              <img :src="logoSrc" alt="Logo" class="app-logo" />
-            </div>
-            <div class="col">IAE Blog</div>
-          </div>
-        </q-toolbar-title>
-      </q-toolbar>
-    </q-header>
+    <q-btn
+      flat
+      round
+      dense
+      icon="menu"
+      class="mobile-menu-btn lt-md"
+      aria-label="Abrir menú"
+      @click="toggleDrawer"
+    />
 
     <AppSidebar v-model="drawerOpen" />
 
@@ -56,7 +44,7 @@ function toggleDrawer() {
 
 onMounted(() => { void settings.load(); });
 
-const logoSrc = computed(() => settings.logoUrl ? computeMediaUrl(settings.logoUrl) : '');
+
 const layoutStyle = computed(() => {
   const url = settings.backgroundUrl ? computeMediaUrl(settings.backgroundUrl) : '';
   return url ? { backgroundImage: `url('${url}')`, backgroundSize: 'cover', backgroundPosition: 'center top' } : {};
@@ -79,14 +67,20 @@ watch(
   background: #ffffff;
 }
 
+.mobile-menu-btn {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  color: white;
+}
+
 .app-page-container {
   min-height: 100vh;
   background: transparent;
 }
 
-.app-logo {
-  height: 28px;
-  width: auto;
-  display: block;
-}
+
 </style>

@@ -34,7 +34,7 @@
     <div class="text-subtitle1 q-mt-md q-mb-sm">Destacados</div>
     <div class="row q-col-gutter-md q-mb-lg">
       <div v-for="p in featuredPosts" :key="String(p._id || p.id || '')" :class="featuredClass">
-        <q-card bordered class="shadow-2 rounded-borders full-height">
+        <q-card bordered class="bg-cyan-1 shadow-2 rounded-borders full-height">
           <q-card-section>
             <div class="row items-center q-col-gutter-sm">
               <div class="col"><div class="text-subtitle2 ellipsis">{{ p.title }}</div></div>
@@ -53,7 +53,7 @@
     <div class="text-subtitle1 q-mb-sm">Todos</div>
     <div class="posts-grid">
       <div v-for="p in sortedPosts" :key="String(p._id || p.id || '')" :class="['post-card', cardClass(p)]">
-        <q-card bordered class="shadow-2 rounded-borders post-card-card" @click="navigateTo(p)" clickable>
+        <q-card bordered class="bg-cyan-1 shadow-2 rounded-borders post-card-card" @click="navigateTo(p)" clickable>
           <q-card-section>
             <div class="row items-center q-col-gutter-sm">
               <div class="col"><div class="text-h6">{{ p.title }}</div></div>
